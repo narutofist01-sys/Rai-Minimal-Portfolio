@@ -3,28 +3,21 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
-const basePath = process.env.BASE_PATH ?? "/";
-const port = Number(process.env.PORT ?? "5173");
-
 export default defineConfig({
-  base: basePath,
   plugins: [
     react(),
     tailwindcss(),
   ],
   resolve: {
     alias: {
-      "@": path.resolve(import.meta.dirname, "src"),
-      "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
+      "@": path.resolve(__dirname, "./src"),
     },
     dedupe: ["react", "react-dom"],
   },
-  root: path.resolve(import.meta.dirname),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: "dist",
     emptyOutDir: true,
     cssMinify: true,
-    reportCompressedSize: true,
     rollupOptions: {
       output: {
         manualChunks: {
@@ -34,15 +27,5 @@ export default defineConfig({
         },
       },
     },
-  },
-  server: {
-    port,
-    host: "0.0.0.0",
-    allowedHosts: true,
-  },
-  preview: {
-    port,
-    host: "0.0.0.0",
-    allowedHosts: true,
   },
 });

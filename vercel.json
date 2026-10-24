@@ -1,39 +1,8 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "api-server": {
-      "root": "artifacts/api-server",
-      "framework": "express",
-      "entrypoint": "src/app.ts"
-    },
-    "mockup-sandbox": {
-      "root": "artifacts/mockup-sandbox",
-      "framework": "vite"
-    },
-    "portfolio": {
-      "root": "artifacts/portfolio",
-      "framework": "vite",
-      "outputDirectory": "dist/public"
-    }
-  },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "api-server"
-      }
-    },
-    {
-      "source": "/__mockup/(.*)",
-      "destination": {
-        "service": "mockup-sandbox"
-      }
-    },
-    {
       "source": "/(.*)",
-      "destination": {
-        "service": "portfolio"
-      }
+      "destination": "/index.html"
     }
   ]
 }
