@@ -1,0 +1,8 @@
+
+{
+  "buildCommand": "pnpm --filter @workspace/portfolio build",
+  "outputDirectory": "artifacts/portfolio/dist/public",
+  "installCommand": "pnpm install --filter @workspace/portfolio... --no-frozen-lockfile --config.minimumReleaseAge=0 --reporter=append-only --network-concurrency=2 --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000 --fetch-timeout=300000",
+  "framework": null,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
