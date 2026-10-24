@@ -1,8 +1,39 @@
-
 {
-  "buildCommand": "pnpm --filter @workspace/portfolio build",
-  "outputDirectory": "artifacts/portfolio/dist/public",
-  "installCommand": "pnpm install --filter @workspace/portfolio... --no-frozen-lockfile --config.minimumReleaseAge=0 --reporter=append-only --network-concurrency=2 --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000 --fetch-timeout=300000",
-  "framework": null,
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "api-server": {
+      "root": "artifacts/api-server",
+      "framework": "express",
+      "entrypoint": "src/app.ts"
+    },
+    "mockup-sandbox": {
+      "root": "artifacts/mockup-sandbox",
+      "framework": "vite"
+    },
+    "portfolio": {
+      "root": "artifacts/portfolio",
+      "framework": "vite",
+      "outputDirectory": "dist/public"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api-server"
+      }
+    },
+    {
+      "source": "/__mockup/(.*)",
+      "destination": {
+        "service": "mockup-sandbox"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "portfolio"
+      }
+    }
+  ]
 }
